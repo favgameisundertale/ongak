@@ -1,0 +1,234 @@
+[gd_scene load_steps=4 format=3 uid="uid://4o7cmdiktjfc"]
+
+[ext_resource type="Script" uid="uid://n3aanhr05ysu" path="res://Scripts/main.gd" id="1_0xm2m"]
+[ext_resource type="Theme" uid="uid://b40ac6chqhifj" path="res://Assets/MusicFontTheme.tres" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://dcj6cnsyjrrhs" path="res://Scripts/playlist_popup_menu.gd" id="4_1bvp3"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0xm2m")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="FileButtonsContainer" type="HBoxContainer" parent="VBoxContainer"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+theme = ExtResource("1_ig7tw")
+theme_override_constants/separation = 125
+alignment = 1
+
+[node name="OpenFileButton" type="Button" parent="VBoxContainer/FileButtonsContainer"]
+layout_mode = 2
+theme = ExtResource("1_ig7tw")
+text = "Open File"
+
+[node name="ScanFilesButton" type="Button" parent="VBoxContainer/FileButtonsContainer"]
+layout_mode = 2
+theme = ExtResource("1_ig7tw")
+text = "Scan Files"
+
+[node name="CreateNewPlaylistButton" type="Button" parent="VBoxContainer/FileButtonsContainer"]
+layout_mode = 2
+text = "Create New Playlist"
+
+[node name="CreateNewPlaylistDialog" type="ConfirmationDialog" parent="VBoxContainer/FileButtonsContainer/CreateNewPlaylistButton"]
+unique_name_in_owner = true
+title = "New Playlist"
+position = Vector2i(380, 195)
+size = Vector2i(380, 228)
+ok_button_text = "Create"
+
+[node name="CreatePlaylistTextEdit" type="TextEdit" parent="VBoxContainer/FileButtonsContainer/CreateNewPlaylistButton/CreateNewPlaylistDialog"]
+unique_name_in_owner = true
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 372.0
+offset_bottom = 174.0
+placeholder_text = "Playlist name"
+
+[node name="TabBar" type="TabBar" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TabContainer" type="TabContainer" parent="VBoxContainer/TabBar"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 454.0
+grow_horizontal = 2
+current_tab = 0
+
+[node name="MusicList" type="ScrollContainer" parent="VBoxContainer/TabBar/TabContainer"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="MusicContainer" type="VBoxContainer" parent="VBoxContainer/TabBar/TabContainer/MusicList"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_ig7tw")
+
+[node name="PlaylistList" type="ScrollContainer" parent="VBoxContainer/TabBar/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="PlaylistContainer" type="VBoxContainer" parent="VBoxContainer/TabBar/TabContainer/PlaylistList"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("1_ig7tw")
+
+[node name="Favorites" type="HBoxContainer" parent="VBoxContainer/TabBar/TabContainer/PlaylistList/PlaylistContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="Label" type="Label" parent="VBoxContainer/TabBar/TabContainer/PlaylistList/PlaylistContainer/Favorites"]
+custom_minimum_size = Vector2(1000, 0)
+layout_mode = 2
+theme = ExtResource("1_ig7tw")
+text = "Favorites"
+vertical_alignment = 1
+
+[node name="PlaylistMenuBar" type="MenuBar" parent="VBoxContainer/TabBar/TabContainer/PlaylistList/PlaylistContainer/Favorites" node_paths=PackedStringArray("shortcut_context")]
+layout_mode = 2
+shortcut_context = NodePath("Options")
+
+[node name="Options" type="PopupMenu" parent="VBoxContainer/TabBar/TabContainer/PlaylistList/PlaylistContainer/Favorites/PlaylistMenuBar"]
+size = Vector2i(132, 104)
+item_count = 3
+item_0/text = "Play"
+item_0/id = 0
+item_1/text = "Play Next"
+item_1/id = 1
+item_2/text = "Edit Playlist"
+item_2/id = 2
+script = ExtResource("4_1bvp3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="MusicData" type="HBoxContainer" parent="VBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="currentPosition" type="Label" parent="VBoxContainer/VBoxContainer/MusicData"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+theme = ExtResource("1_ig7tw")
+text = "  00:00"
+
+[node name="SongTimeSlider" type="HSlider" parent="VBoxContainer/VBoxContainer/MusicData"]
+unique_name_in_owner = true
+layout_direction = 2
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="endTime" type="Label" parent="VBoxContainer/VBoxContainer/MusicData"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+theme = ExtResource("1_ig7tw")
+text = "00:00  "
+horizontal_alignment = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+
+[node name="PlayPauseButton" type="Button" parent="VBoxContainer/VBoxContainer/CenterContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("1_ig7tw")
+text = "Play"
+
+[node name="songPath" type="Label" parent="VBoxContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_vertical = 6
+theme = ExtResource("1_ig7tw")
+horizontal_alignment = 1
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+
+[node name="FileDialog" type="FileDialog" parent="."]
+title = "Open a File"
+position = Vector2i(256, 105)
+size = Vector2i(640, 370)
+unresizable = true
+always_on_top = true
+ok_button_text = "Open"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.mp3", "*.ogg", "*.wav")
+
+[node name="AddToPlaylistDialog" type="ConfirmationDialog" parent="."]
+position = Vector2i(276, 95)
+size = Vector2i(600, 390)
+
+[node name="AddToPlaylistContainer" type="VBoxContainer" parent="AddToPlaylistDialog"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 592.0
+offset_bottom = 341.0
+
+[node name="Favorites" type="CheckBox" parent="AddToPlaylistDialog/AddToPlaylistContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Favorites"
+
+[node name="EditPlaylistDialog" type="ConfirmationDialog" parent="."]
+auto_translate_mode = 1
+title = "Select/Deselect Songs"
+position = Vector2i(276, 95)
+size = Vector2i(600, 390)
+
+[node name="EditPlaylistContainer" type="VBoxContainer" parent="EditPlaylistDialog"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 592.0
+offset_bottom = 341.0
+
+[connection signal="pressed" from="VBoxContainer/FileButtonsContainer/OpenFileButton" to="." method="_on_open_file_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/FileButtonsContainer/ScanFilesButton" to="." method="_on_scan_files_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/FileButtonsContainer/CreateNewPlaylistButton" to="." method="_on_create_new_playlist_button_pressed"]
+[connection signal="canceled" from="VBoxContainer/FileButtonsContainer/CreateNewPlaylistButton/CreateNewPlaylistDialog" to="." method="_on_create_new_playlist_dialog_canceled"]
+[connection signal="confirmed" from="VBoxContainer/FileButtonsContainer/CreateNewPlaylistButton/CreateNewPlaylistDialog" to="." method="_on_create_new_playlist_dialog_confirmed"]
+[connection signal="id_pressed" from="VBoxContainer/TabBar/TabContainer/PlaylistList/PlaylistContainer/Favorites/PlaylistMenuBar/Options" to="VBoxContainer/TabBar/TabContainer/PlaylistList/PlaylistContainer/Favorites/PlaylistMenuBar/Options" method="_on_id_pressed"]
+[connection signal="drag_ended" from="VBoxContainer/VBoxContainer/MusicData/SongTimeSlider" to="." method="_on_song_time_slider_drag_ended"]
+[connection signal="drag_started" from="VBoxContainer/VBoxContainer/MusicData/SongTimeSlider" to="." method="_on_song_time_slider_drag_started"]
+[connection signal="value_changed" from="VBoxContainer/VBoxContainer/MusicData/SongTimeSlider" to="." method="_on_song_time_slider_value_changed"]
+[connection signal="pressed" from="VBoxContainer/VBoxContainer/CenterContainer/PlayPauseButton" to="." method="_on_play_pause_button_pressed"]
+[connection signal="finished" from="AudioStreamPlayer" to="." method="_on_audio_stream_player_finished"]
+[connection signal="canceled" from="AddToPlaylistDialog" to="." method="_on_add_to_playlist_dialog_canceled"]
+[connection signal="confirmed" from="AddToPlaylistDialog" to="." method="_on_add_to_playlist_dialog_confirmed"]
+[connection signal="canceled" from="EditPlaylistDialog" to="." method="_on_edit_playlist_dialog_canceled"]
+[connection signal="confirmed" from="EditPlaylistDialog" to="." method="_on_edit_playlist_dialog_confirmed"]
